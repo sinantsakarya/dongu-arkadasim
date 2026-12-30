@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destek • Support — Döngü Arkadaşım</title>
+<style>
+  :root {
+    --bg: #fff8fb;
+    --card: #ffffff;
+    --rose: #e75a8b;
+    --lav: #8e5ec9;
+    --ink: #2b1f27;
+    --muted: #6c5a65;
+    --line: #f0e1e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 28px 16px 56px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 34px 28px;
+    box-shadow: 0 18px 40px rgba(145, 72, 108, 0.06);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  .back { text-decoration: none; color: var(--rose); font-weight: 700; font-size: 14px; }
+  select.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    background: #f8eff4 url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e75a8b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+    padding: 7px 34px 7px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+  .faq {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fffbfd;
+  }
+  .faq h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
+  .faq p { margin: 0; font-size: 14px; color: #4a3a44; }
+  .contact {
+    margin-top: 24px;
+    background: #fdeaf1;
+    border: 1px solid #f4c7d8;
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .contact h2 { margin: 0 0 6px; font-size: 18px; color: #7a2143; }
+  .contact p { margin: 0; font-size: 14px; color: #5b2238; }
+  [data-lang-section] { display: none; }
+</style>
+</head>
+<body>
+  <main class="container">
+    <div class="top">
+      <a class="back" id="backLink" href="index.html">← Döngü Arkadaşım</a>
+      <select class="lang-select" id="langSelect" aria-label="Language" onchange="setLang(this.value)">
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="uk">🇺🇦 Українська</option>
+      </select>
+    </div>
+
+    <!-- TR -->
+    <section data-lang-section="tr">
+      <h1>Destek &amp; Sık Sorulan Sorular</h1>
+      <p class="lead">Döngü Arkadaşım kullanımıyla ilgili en sık sorulan soruların hızlı yanıtları.</p>
+      <div class="faq"><h3>Apple Watch uygulamam iPhone ile nasıl eşitlenir?</h3><p>Senkronizasyon otomatiktir. İki uygulamadan herhangi biri açıldığında ve her değişiklikte veriler anında aktarılır. İlaç sayfası yalnızca iPhone’da bir ilaç eklediyseniz görünür.</p></div>
+      <div class="faq"><h3>2 dakikalık check-in bildirimleri ne zaman gelir?</h3><p>Yalnızca aktif adet günlerinizde (09:30, 14:30 ve 20:30 yerel saatle) gelir; adet bitince otomatik durur.</p></div>
+      <div class="faq"><h3>Verilerimi nasıl yedekler veya taşırım?</h3><p>Ayarlar → Apple Ekosistemi &amp; Gizlilik altından <strong>Kişisel iCloud Yedekleme</strong>’yi açabilir veya <strong>Tam Yedek Al / Geri Yükle</strong> ile JSON dosyanızı saklayabilirsiniz.</p></div>
+      <div class="faq"><h3>Apple Health bağlantısı nasıl çalışır?</h3><p>Ayarlar’dan Apple Health Senkronu’nu açıp izin verdiğinizde 40 yıla kadar geçmişi çekebilir ve yeni kayıtlarınızı Apple Sağlık’a aktarabilirsiniz.</p></div>
+      <div class="faq"><h3>Tüm verilerimi kalıcı olarak nasıl silerim?</h3><p>Ayarlar → <strong>Veri Yönetimi &amp; Tüm Verileri Sil</strong> → <strong>Tüm Verilerimi Kalıcı Olarak Sil</strong> adımlarını izleyin.</p></div>
+      <div class="contact"><h2>Bize Ulaşın</h2><p>Sorularınız için: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- EN -->
+    <section data-lang-section="en">
+      <h1>Support &amp; FAQ</h1>
+      <p class="lead">Quick answers to the most common questions about Cycle Buddy.</p>
+      <div class="faq"><h3>How does my Apple Watch sync with iPhone?</h3><p>Syncing is completely automatic whenever either app opens or data changes. The Medication page appears only after adding a medication on iPhone.</p></div>
+      <div class="faq"><h3>When do 2-minute check-in notifications arrive?</h3><p>At 09:30, 14:30, and 20:30 local time <strong>only on active period days</strong>, stopping automatically when your period ends.</p></div>
+      <div class="faq"><h3>How do I back up or transfer my data?</h3><p>Enable <strong>Personal iCloud Backup</strong> under Settings → Apple Ecosystem &amp; Privacy, or use <strong>Export Backup / Restore</strong> anytime.</p></div>
+      <div class="faq"><h3>How does Apple Health sync work?</h3><p>Enable Apple Health Sync in Settings to pull up to 40 years of history and save new flow and symptoms to Apple Health.</p></div>
+      <div class="faq"><h3>How do I permanently delete all my data?</h3><p>Go to Settings → <strong>Data Management &amp; Delete All Data</strong> → <strong>Permanently Delete All My Data</strong>.</p></div>
+      <div class="contact"><h2>Contact Us</h2><p>Need help? Email us at: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- FR -->
+    <section data-lang-section="fr">
+      <h1>Assistance &amp; FAQ</h1>
+      <p class="lead">Réponses rapides aux questions les plus fréquentes sur Mon Amie de Cycle.</p>
+      <div class="faq"><h3>Comment synchroniser mon Apple Watch avec l’iPhone ?</h3><p>La synchronisation est automatique à chaque ouverture et chaque modification. La page Médicaments n’apparaît que si tu ajoutes un médicament sur iPhone.</p></div>
+      <div class="faq"><h3>Quand arrivent les rappels de bilan (2 min) ?</h3><p>À 09:30, 14:30 et 20:30 (heure locale), <strong>uniquement pendant les jours de règles</strong>, puis ils s’arrêtent automatiquement.</p></div>
+      <div class="faq"><h3>Comment sauvegarder ou transférer mes données ?</h3><p>Active la <strong>sauvegarde iCloud personnelle</strong> dans Réglages ou utilise <strong>Exporter / Restaurer</strong> pour conserver une copie JSON.</p></div>
+      <div class="faq"><h3>Comment fonctionne Apple Santé ?</h3><p>Active la synchronisation Apple Santé dans Réglages pour importer jusqu’à 40 ans d’historique et enregistrer tes nouvelles entrées.</p></div>
+      <div class="faq"><h3>Comment supprimer toutes mes données définitivement ?</h3><p>Va dans Réglages → <strong>Gestion des données &amp; tout supprimer</strong> → <strong>Supprimer définitivement mes données</strong>.</p></div>
+      <div class="contact"><h2>Nous contacter</h2><p>Besoin d’aide ? Écris-nous : <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- DE -->
+    <section data-lang-section="de">
+      <h1>Support &amp; FAQ</h1>
+      <p class="lead">Schnelle Antworten auf die häufigsten Fragen zu Zyklus-Begleiter.</p>
+      <div class="faq"><h3>Wie synchronisiert sich meine Apple Watch mit dem iPhone?</h3><p>Die Synchronisation erfolgt automatisch beim Öffnen und bei jeder Änderung. Die Medikamenten-Seite erscheint nur, wenn du auf dem iPhone ein Medikament hinzufügst.</p></div>
+      <div class="faq"><h3>Wann kommen die 2-Minuten-Check-in-Benachrichtigungen?</h3><p>Um 09:30, 14:30 und 20:30 Uhr (Ortszeit) <strong>nur an aktiven Periodentagen</strong>; danach stoppen sie automatisch.</p></div>
+      <div class="faq"><h3>Wie sichere oder übertrage ich meine Daten?</h3><p>Aktiviere <strong>Persönliches iCloud-Backup</strong> in den Einstellungen oder nutze <strong>Backup sichern / Wiederherstellen</strong>.</p></div>
+      <div class="faq"><h3>Wie funktioniert die Apple-Health-Verbindung?</h3><p>Aktiviere Apple Health in den Einstellungen, um bis zu 40 Jahre Verlauf zu importieren und neue Einträge zu speichern.</p></div>
+      <div class="faq"><h3>Wie lösche ich alle Daten dauerhaft?</h3><p>Gehe zu Einstellungen → <strong>Datenverwaltung &amp; Alle Daten löschen</strong> → <strong>Alle meine Daten dauerhaft löschen</strong>.</p></div>
+      <div class="contact"><h2>Kontakt</h2><p>Brauchst du Hilfe? Schreib uns: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- ES -->
+    <section data-lang-section="es">
+      <h1>Soporte y preguntas frecuentes</h1>
+      <p class="lead">Respuestas rápidas a las dudas más comunes sobre Amiga de Ciclo.</p>
+      <div class="faq"><h3>¿Cómo se sincroniza mi Apple Watch con el iPhone?</h3><p>La sincronización es automática cada vez que abres la app o cambias un dato. La página de Medicamentos solo aparece si añades uno en iPhone.</p></div>
+      <div class="faq"><h3>¿Cuándo llegan las notificaciones de 2 minutos?</h3><p>A las 09:30, 14:30 y 20:30 (hora local) <strong>solo durante los días activos de regla</strong>, y se detienen al terminar.</p></div>
+      <div class="faq"><h3>¿Cómo hago una copia de seguridad o traslado mis datos?</h3><p>Activa la <strong>Copia personal en iCloud</strong> en Ajustes o usa <strong>Exportar / Restaurar</strong> en formato JSON.</p></div>
+      <div class="faq"><h3>¿Cómo funciona Apple Salud?</h3><p>Activa Apple Salud en Ajustes para importar hasta 40 años de historial y guardar tus nuevos registros.</p></div>
+      <div class="faq"><h3>¿Cómo elimino todos mis datos para siempre?</h3><p>Ve a Ajustes → <strong>Gestión de datos y borrar todo</strong> → <strong>Eliminar todos mis datos permanentemente</strong>.</p></div>
+      <div class="contact"><h2>Contáctanos</h2><p>¿Necesitas ayuda? Escríbenos a: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- RU -->
+    <section data-lang-section="ru">
+      <h1>Поддержка и частые вопросы</h1>
+      <p class="lead">Быстрые ответы на популярные вопросы о приложении «Подруга Цикла».</p>
+      <div class="faq"><h3>Как Apple Watch синхронизируется с iPhone?</h3><p>Синхронизация происходит автоматически при открытии и любом изменении. Страница лекарств появляется только после добавления лекарства на iPhone.</p></div>
+      <div class="faq"><h3>Когда приходят 2-минутные уведомления опроса?</h3><p>В 09:30, 14:30 и 20:30 по местному времени <strong>только в дни месячных</strong>, затем автоматически останавливаются.</p></div>
+      <div class="faq"><h3>Как сделать резервную копию данных?</h3><p>Включите <strong>личное копирование в iCloud</strong> в Настройках или используйте <strong>Экспорт / Восстановить</strong> (JSON).</p></div>
+      <div class="faq"><h3>Как работает синхронизация с Apple Здоровье?</h3><p>Включите её в Настройках, чтобы загрузить историю до 40 лет и сохранять новые записи.</p></div>
+      <div class="faq"><h3>Как навсегда удалить все данные?</h3><p>Перейдите в Настройки → <strong>Управление данными и удаление</strong> → <strong>Удалить все мои данные навсегда</strong>.</p></div>
+      <div class="contact"><h2>Связаться с нами</h2><p>Нужна помощь? Напишите нам: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+
+    <!-- UK -->
+    <section data-lang-section="uk">
+      <h1>Підтримка і часті запитання</h1>
+      <p class="lead">Швидкі відповіді на найпоширеніші запитання про «Подругу Циклу».</p>
+      <div class="faq"><h3>Як Apple Watch синхронізується з iPhone?</h3><p>Синхронізація автоматична при відкритті та будь-якій зміні. Сторінка ліків з’являється лише після додавання ліків на iPhone.</p></div>
+      <div class="faq"><h3>Коли приходять 2-хвилинні сповіщення опитування?</h3><p>О 09:30, 14:30 і 20:30 за місцевим часом <strong>лише у дні місячних</strong>, потім автоматично зупиняються.</p></div>
+      <div class="faq"><h3>Як зробити резервну копію даних?</h3><p>Увімкніть <strong>особисте копіювання в iCloud</strong> у Налаштуваннях або скористайтесь <strong>Експорт / Відновити</strong> (JSON).</p></div>
+      <div class="faq"><h3>Як працює синхронізація з Apple Здоров’я?</h3><p>Увімкніть її в Налаштуваннях, щоб завантажити історію до 40 років і зберігати нові записи.</p></div>
+      <div class="faq"><h3>Як назавжди видалити всі дані?</h3><p>Перейдіть у Налаштування → <strong>Керування даними та видалення</strong> → <strong>Назавжди видалити всі мої дані</strong>.</p></div>
+      <div class="contact"><h2>Зв’язатися з нами</h2><p>Потрібна допомога? Напишіть нам: <strong><a href="mailto:sinant.sakarya@outlook.com">sinant.sakarya@outlook.com</a></strong></p></div>
+    </section>
+  </main>
+
+  <script>
+    const SUPPORTED = ['tr', 'en', 'fr', 'de', 'es', 'ru', 'uk'];
+    const BACK_LABELS = {
+      tr: '← Döngü Arkadaşım',
+      en: '← Cycle Buddy',
+      fr: '← Mon Amie de Cycle',
+      de: '← Zyklus-Begleiter',
+      es: '← Amiga de Ciclo',
+      ru: '← Подруга Цикла',
+      uk: '← Подруга Циклу'
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q && SUPPORTED.includes(q.toLowerCase())) return q.toLowerCase();
+      try {
+        const saved = localStorage.getItem('dongu_lang');
+        if (saved && SUPPORTED.includes(saved)) return saved;
+      } catch (e) {}
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return SUPPORTED.includes(nav) ? nav : 'en';
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      try { localStorage.setItem('dongu_lang', lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      document.getElementById('langSelect').value = lang;
+      document.getElementById('backLink').textContent = BACK_LABELS[lang];
+      document.getElementById('backLink').href = 'index.html?lang=' + lang;
+      document.querySelectorAll('[data-lang-section]').forEach(sec => {
+        sec.style.display = sec.getAttribute('data-lang-section') === lang ? 'block' : 'none';
+      });
+    }
+
+    setLang(detectLang());
+  </script>
+</body>
+</html>

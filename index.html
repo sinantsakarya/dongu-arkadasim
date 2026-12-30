@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Döngü Arkadaşım • Cycle Buddy</title>
+<style>
+  :root {
+    --bg: #fff8fb;
+    --card: #ffffff;
+    --rose: #e75a8b;
+    --lav: #8e5ec9;
+    --sage: #2f936b;
+    --ink: #2b1f27;
+    --muted: #6c5a65;
+    --line: #f0e1e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top left, #fde8f1, transparent 48%),
+                radial-gradient(circle at bottom right, #efe6fc, transparent 48%),
+                var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrap {
+    max-width: 640px;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 36px 28px;
+    box-shadow: 0 20px 45px rgba(145, 72, 108, 0.08);
+    text-align: center;
+  }
+  .lang-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  select.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    background: #f8eff4 url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e75a8b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+    padding: 8px 34px 8px 14px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: #fdeaf1;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 24px 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  a.card-link {
+    display: block;
+    text-decoration: none;
+    padding: 18px 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: #fffbfd;
+    color: var(--ink);
+    font-weight: 700;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  a.card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--rose);
+  }
+  a.card-link span {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  @media (max-width: 500px) {
+    .links { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="lang-row">
+      <select class="lang-select" id="langSelect" aria-label="Language" onchange="setLang(this.value)">
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="uk">🇺🇦 Українська</option>
+      </select>
+    </div>
+
+    <div class="badge" id="badge"></div>
+    <h1 id="title"></h1>
+    <p id="desc"></p>
+
+    <div class="links">
+      <a class="card-link" id="privacyLink" href="privacy.html">
+        <div id="privacyTitle"></div>
+        <span id="privacySub"></span>
+      </a>
+      <a class="card-link" id="supportLink" href="support.html">
+        <div id="supportTitle"></div>
+        <span id="supportSub"></span>
+      </a>
+    </div>
+
+    <div class="meta">iOS • Apple Watch • TR / EN / FR / DE / ES / RU / UK</div>
+  </main>
+
+  <script>
+    const SUPPORTED = ['tr', 'en', 'fr', 'de', 'es', 'ru', 'uk'];
+    const DATA = {
+      tr: {
+        badge: '🌸 Gizlilik Öncelikli Döngü Takibi',
+        title: 'Döngü Arkadaşım',
+        desc: 'Adet takibi, düzensiz döngü desteği, ilaç hatırlatıcıları, Apple Health ve Apple Watch uyumlu nazik yol arkadaşın. Sağlık verilerin cihazında şifreli tutulur.',
+        privacyTitle: '🔒 Gizlilik Politikası',
+        privacySub: 'Verilerin nasıl korunur?',
+        supportTitle: '💬 Destek & Yardım',
+        supportSub: 'Sık sorulan sorular & iletişim'
+      },
+      en: {
+        badge: '🌸 Privacy-First Cycle Tracking',
+        title: 'Cycle Buddy',
+        desc: 'A gentle cycle companion with irregular cycle support, medication reminders, Apple Health, and Apple Watch sync. Your health records stay encrypted on your device.',
+        privacyTitle: '🔒 Privacy Policy',
+        privacySub: 'How your data is protected',
+        supportTitle: '💬 Support & FAQ',
+        supportSub: 'FAQ & contact information'
+      },
+      fr: {
+        badge: '🌸 Suivi de cycle confidentiel',
+        title: 'Mon Amie de Cycle',
+        desc: 'Ton compagnon bienveillant avec suivi des cycles irréguliers, rappels de médicaments, Apple Santé et Apple Watch. Tes données restent chiffrées sur ton appareil.',
+        privacyTitle: '🔒 Politique de confidentialité',
+        privacySub: 'Comment tes données sont protégées',
+        supportTitle: '💬 Assistance & FAQ',
+        supportSub: 'Questions fréquentes et contact'
+      },
+      de: {
+        badge: '🌸 Datenschutzfreundlicher Zyklus-Tracker',
+        title: 'Zyklus-Begleiter',
+        desc: 'Dein sanfter Begleiter mit Unterstützung für unregelmäßige Zyklen, Medikamenten-Erinnerungen, Apple Health und Apple Watch. Deine Daten bleiben verschlüsselt auf deinem Gerät.',
+        privacyTitle: '🔒 Datenschutzrichtlinie',
+        privacySub: 'So werden deine Daten geschützt',
+        supportTitle: '💬 Support & Hilfe',
+        supportSub: 'Häufige Fragen & Kontakt'
+      },
+      es: {
+        badge: '🌸 Seguimiento de ciclo privado',
+        title: 'Amiga de Ciclo',
+        desc: 'Tu compañera amable con soporte para ciclos irregulares, recordatorios de medicamentos, Apple Salud y Apple Watch. Tus datos permanecen cifrados en tu dispositivo.',
+        privacyTitle: '🔒 Política de privacidad',
+        privacySub: 'Cómo protegemos tus datos',
+        supportTitle: '💬 Soporte y ayuda',
+        supportSub: 'Preguntas frecuentes y contacto'
+      },
+      ru: {
+        badge: '🌸 Конфиденциальный трекер цикла',
+        title: 'Подруга Цикла',
+        desc: 'Бережный помощник с поддержкой нерегулярного цикла, напоминаниями о лекарствах, синхронизацией с Apple Здоровье и Apple Watch. Данные зашифрованы на вашем устройстве.',
+        privacyTitle: '🔒 Политика конфиденциальности',
+        privacySub: 'Как защищены ваши данные',
+        supportTitle: '💬 Поддержка и FAQ',
+        supportSub: 'Частые вопросы и контакты'
+      },
+      uk: {
+        badge: '🌸 Конфіденційний трекер циклу',
+        title: 'Подруга Циклу',
+        desc: 'Дбайлива помічниця з підтримкою нерегулярного циклу, нагадуваннями про ліки, синхронізацією з Apple Здоров’я та Apple Watch. Дані зашифровані на вашому пристрої.',
+        privacyTitle: '🔒 Політика конфіденційності',
+        privacySub: 'Як захищені ваші дані',
+        supportTitle: '💬 Підтримка і FAQ',
+        supportSub: 'Часті запитання та контакти'
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q && SUPPORTED.includes(q.toLowerCase())) return q.toLowerCase();
+      try {
+        const saved = localStorage.getItem('dongu_lang');
+        if (saved && SUPPORTED.includes(saved)) return saved;
+      } catch (e) {}
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return SUPPORTED.includes(nav) ? nav : 'en';
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+      try { localStorage.setItem('dongu_lang', lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      document.getElementById('langSelect').value = lang;
+      const t = DATA[lang];
+      document.title = t.title + ' • Döngü Arkadaşım';
+      document.getElementById('badge').textContent = t.badge;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('desc').textContent = t.desc;
+      document.getElementById('privacyTitle').textContent = t.privacyTitle;
+      document.getElementById('privacySub').textContent = t.privacySub;
+      document.getElementById('supportTitle').textContent = t.supportTitle;
+      document.getElementById('supportSub').textContent = t.supportSub;
+      document.getElementById('privacyLink').href = 'privacy.html?lang=' + lang;
+      document.getElementById('supportLink').href = 'support.html?lang=' + lang;
+    }
+
+    setLang(detectLang());
+  </script>
+</body>
+</html>
